@@ -114,6 +114,7 @@ Foram criadas views para facilitar o consumo dos dados.
 
 - `vw_monthly_revenue`: Receita mensal, quantidade de viagens e ticket médio.
 - `vw_trip_metrics_by_hour`: Volume de viagens e duração média por hora.
+- `vw_avg_passengers_may_by_hour`: Média de passageiros por hora considerando apenas o mês de Maio de 2023.
 - `vw_payment_analysis`: Receita por forma de pagamento.
 - `vw_top_routes`: Principais rotas por volume de viagens e receita.
 - `vw_pipeline_health`: Indicadores operacionais da pipeline.
@@ -197,17 +198,85 @@ ifood-taxi-case/
 
 ---
 
-# Perguntas de Negócio
+# Respostas ao Desafio
 
-Abaixo estão as perguntas de negócio respondidas pela solução, junto com as views utilizadas.
+Abaixo estão as respostas das duas perguntas do desafio, organizadas de forma objetiva e fácil de consultar.
 
-1. **Qual a média de `total_amount` recebido por mês?**
-	- Fonte: view `vw_monthly_revenue`
-	- Uso: apresentada no dashboard *Business Analytics*
+## Pergunta 1
 
-2. **Qual a média de passageiros por hora durante Maio de 2023?**
-	- Fonte: view `vw_trip_metrics_by_hour`
-	- Uso: apresentada no dashboard *Business Analytics*
+### Qual a média de valor total (total_amount) recebido em um mês considerando todos os yellow táxis da frota?
+
+Fonte: `vw_monthly_revenue`
+
+Consulta utilizada:
+
+```sql
+SELECT
+    pickup_month,
+    avg_ticket
+FROM workspace.ifood_case.vw_monthly_revenue
+WHERE pickup_month BETWEEN 1 AND 5
+ORDER BY pickup_month;
+```
+
+### Resultado
+
+| Mês | Média de total_amount |
+|------|------:|
+| Janeiro | 27.40 |
+| Fevereiro | 27.31 |
+| Março | 28.23 |
+| Abril | 28.72 |
+| Maio | 29.38 |
+
+## Pergunta 2
+
+### Qual a média de passageiros por hora do dia no mês de Maio considerando todos os táxis da frota?
+
+Fonte: `vw_avg_passengers_may_by_hour`
+
+Consulta utilizada:
+
+```sql
+SELECT *
+FROM workspace.ifood_case.vw_avg_passengers_may_by_hour
+ORDER BY pickup_hour;
+```
+
+### Resultado
+
+| Hora | Média de passageiros |
+|------|------:|
+| 00 | 1.41 |
+| 01 | 1.42 |
+| 02 | 1.44 |
+| 03 | 1.44 |
+| 04 | 1.39 |
+| 05 | 1.27 |
+| 06 | 1.23 |
+| 07 | 1.25 |
+| 08 | 1.27 |
+| 09 | 1.28 |
+| 10 | 1.32 |
+| 11 | 1.33 |
+| 12 | 1.35 |
+| 13 | 1.36 |
+| 14 | 1.36 |
+| 15 | 1.37 |
+| 16 | 1.37 |
+| 17 | 1.37 |
+| 18 | 1.36 |
+| 19 | 1.37 |
+| 20 | 1.38 |
+| 21 | 1.40 |
+| 22 | 1.41 |
+| 23 | 1.41 |
+
+### Insights
+
+- A média de passageiros permaneceu estável ao longo do dia, entre 1,23 e 1,44 passageiros por viagem.
+- Os maiores valores ocorreram na madrugada, principalmente entre 02h e 03h.
+- O menor valor foi observado às 06h, com média de 1,23 passageiros por viagem.
 
 ---
 
@@ -241,4 +310,6 @@ Em um ambiente produtivo, as seguintes evoluções seriam consideradas:
 
 # Autor
 
-Alexius Strauss - Avaliaçao técnica Ifood
+Alexius Strauss
+
+Solução desenvolvida para o desafio técnico de Engenharia de Dados da iFood.
