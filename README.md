@@ -59,11 +59,13 @@ Validações aplicadas:
 
 ## Gold
 
-Camada analítica utilizada para consumo.
+Camada responsável por disponibilizar os dados tratados para consumo analítico.
 
 Tabela:
 
 - gold_fact_taxi_trip
+
+Esta tabela serve como fonte para a camada de Analytics, onde são criadas views especializadas para consultas de negócio e visualizações em dashboards.
 
 ---
 
